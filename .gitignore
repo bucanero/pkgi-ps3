@@ -53,3 +53,10 @@ Module.symvers
 dkms.conf
 
 build/
+
+# VSH plugin build output
+plugin/build/
+plugin/*.prx
+plugin/*.prx.elf
+plugin/*.sprx
+pkgfiles/USRDIR/pkgi_bgdl.sprx
