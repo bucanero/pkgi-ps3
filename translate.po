@@ -37,6 +37,18 @@ msgstr ""
 msgid "Task successfully queued (reboot to start)"
 msgstr ""
 
+#: pkgi.c:122
+msgid "Task successfully queued"
+msgstr ""
+
+#: pkgi_download.c
+msgid "Download queued"
+msgstr ""
+
+#: pkgi_download.c
+msgid "The download queue is full (%d tasks). Wait for some downloads to finish, then try again."
+msgstr ""
+
 #: pkgi.c:163
 msgid "GB"
 msgstr ""
