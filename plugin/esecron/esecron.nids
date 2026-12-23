@@ -1,0 +1,38 @@
+# esecron: the XMB's (vsh.self) background-download task store, the API over
+# /dev_hdd0/vsh/task/<id>/d0.pdb.  Sony's names are unknown: the names here are
+# ours, from how the firmware's own plugins call these exports (FW 4.92:
+# remotedownload_plugin's "download order" path, and vsh.self's code for each
+# export).  NIDs are the export NIDs of vsh.self's "esecron" library (also
+# listed, unnamed, in ArtemisPS3-PRX/inc/esecron.h, MIT).
+#
+# Other names for these exports, from Mysis' analysis ("Background download
+# feature" thread, https://psx-place.com/threads/background-download-feature-thread.28433/),
+# are noted after each group as "Also:".
+#
+# Task database handle (one per XMB).  Also: getSceVshBGDL_instance.
+esecron_db                0xA99A0363
+# create_task(db, u32 *id, u32 kind): new task, live (kind 0 = download).
+esecron_create_task       0x2411334A
+# start_task(db, u32 id): mark the task queued and wake the downloader.
+esecron_start_task        0xCFE951EB
+# delete_task(db, u32 id).  Also: delete.
+esecron_delete_task       0x82183B24
+# Writer: open(w, id) takes the store's global write lock, status(w) == 0
+# (creates/opens the task's d0/f0.pdb), set(w, tag, data, size) writes one
+# entry, commit(w) syncs, close(w) closes and releases the lock.  Call close
+# after every open.  Also: rwlock_wlock, create_f_d_pdb, write_entry, sync,
+# cellFsClose + rwlock_wunlock.
+esecron_writer_open       0x3297D3EE
+esecron_writer_status     0x46A581DA
+esecron_writer_set        0x25F41731
+esecron_writer_commit     0xB2C821A2
+esecron_writer_close      0x4CF6B054
+# Reader: open(r, id) takes the read lock, status(r) == 0 (opens f0/d0.pdb),
+# get(r, tag, buf, size), close(r) closes and releases it.  Also:
+# rwlock_rlock, open_f0.pdb_d0.pdb, fsclose + rwlock_runlock.
+# (Not imported: 0x868B4979 list tasks, "get_bgdl_que"; 0xEA910DC4 task
+# folder path; 0xBE665143 write one entry by task id, "Write_Entry".)
+esecron_reader_open       0xCD29668B
+esecron_reader_status     0xB73D973D
+esecron_reader_get        0x179B1B1B
+esecron_reader_close      0xF9889F5B

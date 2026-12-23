@@ -23,7 +23,7 @@ The `pkgi-ps3` homebrew app allows to download and install `.pkg` files directly
 
 ### Notes:
 * **queuing** up multiple downloads is only supported when using `background download` mode.
-* **background download tasks** will only show up after rebooting your PS3.
+* **background download tasks** start right away on consoles with Cobra/Mamba/PS3HEN (PS3MAPI): PKGi loads its own VSH plugin (`pkgi_bgdl.sprx`) that adds the task to the XMB's download queue. Without PS3MAPI, tasks only show up after rebooting your PS3.
 
 # Download
 

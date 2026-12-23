@@ -121,7 +121,7 @@ export LIBPATHS	:=	$(foreach dir,$(LIBDIRS),-L$(dir)/lib) \
 					$(LIBPSL1GHT_LIB) -L$(PORTLIBS)/lib
 
 export OUTPUT	:=	$(CURDIR)/$(TARGET)
-.PHONY: $(BUILD) clean
+.PHONY: $(BUILD) clean plugin
 
 
 #---------------------------------------------------------------------------------
@@ -133,6 +133,13 @@ $(BUILD):
 clean:
 	@echo clean ...
 	@rm -fr $(BUILD) $(OUTPUT).elf $(OUTPUT).self  EBOOT.BIN
+
+#---------------------------------------------------------------------------------
+# PKGi's VSH plugin (background downloads without a reboot; include/pkgi_bgdl.h).
+# Needs a PSL1GHT with PRX support. `make plugin pkg' ships it in the package.
+plugin:
+	@$(MAKE) --no-print-directory -C plugin
+	@cp -f plugin/pkgi_bgdl.sprx $(PKGFILES)/USRDIR/
 
 #---------------------------------------------------------------------------------
 run:
