@@ -860,7 +860,9 @@ void pkgi_start_thread(const char* name, pkgi_thread_entry* start)
 	s32 ret;
 	sys_ppu_thread_t id;
 
-	ret = sysThreadCreate(&id, (void (*)(void *))start, NULL, 1500, 1024*1024, THREAD_JOINABLE, (char*)name);
+	// detached (not joinable): nothing joins these threads, and an exited joinable
+	// thread keeps its 1MB stack allocated until it is joined
+	ret = sysThreadCreate(&id, (void (*)(void *))start, NULL, 1500, 1024*1024, 0, (char*)name);
 	LOG("sysThreadCreate: %s (0x%08x)",name, id);
 
     if (ret != 0)
