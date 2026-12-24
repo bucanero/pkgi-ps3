@@ -6,6 +6,19 @@ All notable changes to the `pkgi-ps3` project will be documented in this file. T
 
 ---
 
+### Added
+
+* Background downloads start right away, no reboot needed (requires Cobra/Mamba/PS3HEN with PS3MAPI)
+  * New helper VSH plugin (`pkgi_bgdl.sprx`), loaded while PKGi is running
+  * Without PS3MAPI, tasks still show up after a reboot
+* Show an error message when the download queue is full (35 tasks)
+
+### Fixed
+
+* Fixed memory not being released when background threads finish
+
+---
+
 ## [v1.3.0](https://github.com/bucanero/pkgi-ps3/releases/tag/v1.3.0) - 2025-12-20
 
 ### Added
