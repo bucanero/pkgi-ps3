@@ -6,6 +6,8 @@ All notable changes to the `pkgi-ps3` project will be documented in this file. T
 
 ---
 
+## [v1.5.0](https://github.com/bucanero/pkgi-ps3/releases/tag/v1.5.0) - 2026-12-28
+
 ### Added
 
 * Background downloads start right away, no reboot needed (requires Cobra/Mamba/PS3HEN with PS3MAPI)
