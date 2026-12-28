@@ -5,7 +5,7 @@
 #include "pkgi_dialog.h"
 
 #define PKGI_UPDATE_URL     "https://api.github.com/repos/bucanero/pkgi-ps3/releases/latest"
-#define PKGI_VERSION        "1.3.0"
+#define PKGI_VERSION        "1.5.0"
 
 #define PKGI_BUTTON_SELECT 0x00010000
 #define PKGI_BUTTON_START  0x00080000
@@ -30,6 +30,10 @@
 #define PKGI_RAP_FOLDER "/dev_hdd0/exdata"
 #define PKGI_TMP_FOLDER "/dev_hdd0/tmp/pkgi"
 #define PKGI_QUEUE_FOLDER "/dev_hdd0/vsh/task"
+// The XMB's download queue holds at most 35 tasks: vsh.self's esecron
+// create-task export (NID 0x2411334A) refuses a new one with 0x80023E12 once
+// it holds more than 34 (checked in FW 4.92)
+#define PKGI_QUEUE_MAX_TASKS 35
 #define PKGI_INSTALL_FOLDER "/dev_hdd0/vsh/game_pkg"
 
 
